@@ -65,6 +65,10 @@ The generated file is excluded from Git.
 
 ## Explore the tour
 
+Choose **Milky Way** beside the Sun or [open the galaxy view](https://chedges.github.io/ray-marching-solar-system/#milky-way). Drag to orbit the galaxy and scroll or pinch to zoom. Select the red **You are here** pin to visit Earth.
+
+[![The Solar System marked on the Orion Spur](milky-way.jpg)](https://chedges.github.io/ray-marching-solar-system/#milky-way)
+
 Hover over a moon or its name to magnify it. Click or tap to pin the view.
 
 The scene menu includes three flights.
@@ -92,6 +96,8 @@ Press **2** to see how many steps the shader takes per pixel. Press **I** to fre
 | Esc | Close the active panel or return from a flight |
 
 ## Data and credits
+
+The Milky Way is an artistic reconstruction. The pin marks the Sun’s approximate position in the [Orion Spur](https://science.nasa.gov/solar-system/solar-system-facts/), about 26,000 light-years from the galactic center. The shader samples starlight and dust along each ray through the disk.
 
 The Mars flight uses [NASA Mars Global Surveyor MOLA elevation maps](https://pds-geosciences.wustl.edu/missions/mgs/megdr.html). The canyon and volcano use 128 samples per degree. The crossing uses 16 samples per degree averaged from the 32-sample grid. The renderer exaggerates relief by 4.8 times and simulates dust and surface colors.
 

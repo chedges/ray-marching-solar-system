@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="tour.css" />
     <link rel="stylesheet" href="expeditions.css" />
+    <link rel="stylesheet" href="galaxy.css" />
   </head>
   <body>
     <canvas
@@ -42,6 +43,7 @@
       <label class="world">
         <select id="world" aria-label="Scene">
           <option value="solar">Solar System</option>
+          <option value="galaxy">Milky Way</option>
           <optgroup label="Expeditions" id="destinations"></optgroup>
           <option value="singularity">Singularity</option>
           <option value="neon">Neon Dusk</option>
@@ -111,6 +113,10 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12 21 3l-9 18-2-9-7 0zm7 0L21 3"/></svg>
           <span></span>
         </button>
+        <button id="galaxyLaunch" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          Milky Way
+        </button>
       </div>
     </section>
     <section id="itinerary" class="solar-only" aria-label="Explore the solar system">
@@ -143,6 +149,21 @@
           <span></span>
         </button>
       </div>
+    </section>
+    <button id="homePin" class="galaxy-only" title="Visit Earth in the Solar System" aria-label="You are here. Solar System in the Orion Spur. Visit Earth." hidden>
+      <span class="pinLabel">You are here<small>Solar System</small></span>
+      <span class="pinBody" aria-hidden="true"></span>
+      <span class="pinGround" aria-hidden="true"></span>
+    </button>
+    <section id="galaxyPanel" class="galaxy-only" aria-label="Our place in the Milky Way">
+      <div class="overline">Our galactic address</div>
+      <h1>Milky Way</h1>
+      <p>Our Sun lives in the Orion Spur, about 26,000 light-years from the galactic center.</p>
+      <div class="galaxyActions">
+        <button id="galaxyBack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Solar System</button>
+        <span>Drag to orbit · Scroll or pinch to zoom</span>
+      </div>
+      <small class="galaxyCredit">Artist’s reconstruction · Sun’s position is approximate</small>
     </section>
     <main>
       <div class="legend heat"><span>3 steps</span><i></i><span>56+ steps</span></div>
@@ -200,7 +221,7 @@
       <input type="range" id="step" min="1" step="1" />
       <div class="metrics">
         <div>Travelled<output id="travel"></output></div>
-        <div>Nearest surface<output id="distance"></output></div>
+        <div><span class="solid-only">Nearest surface</span><span class="galaxy-only">Step length</span><output id="distance"></output></div>
       </div>
       <p>Each arc is one step. Its width shows how far the ray can travel before the next sample.</p>
     </aside>
@@ -226,7 +247,7 @@
         <dd class="solar-only"><kbd>M</kbd></dd>
         <dt class="solar-only">Magnify a moon</dt>
         <dd class="solar-only">Hover over the moon or its name. Tap to pin or release.</dd>
-        <dt><span class="orbitMode">Camera tour</span><span class="flightMode">Pause flight</span></dt>
+        <dt><span class="orbitMode solid-only">Camera tour</span><span class="flightMode">Pause flight</span><span class="galaxy-only">Pause galaxy orbit</span></dt>
         <dd><kbd>C</kbd></dd>
         <dt>Hide or show controls</dt>
         <dd><kbd>H</kbd></dd>
@@ -240,15 +261,21 @@
         <dd><kbd>Esc</kbd></dd>
       </dl>
       <h3>How ray marching works</h3>
-      <p>
+      <p class="solid-only">
         Each pixel sends a ray into the scene. At each step the shader estimates how far to advance.
         When the distance falls below a small threshold, the renderer
         treats it as a hit.
       </p>
       <p class="flightMode credits" id="flightCredit"></p>
+      <p class="galaxy-only">Each ray samples the light from stars and the absorption by dust along its path through the disk.
+        Choose <b>Steps</b> to see the sample count or <b>Normals</b> to see how density changes near the densest sample.
+        Press <b>I</b> to inspect a ray.</p>
+      <p class="galaxy-only credits">The pin marks the Solar System’s approximate location in the Orion Spur. Select it to visit Earth.
+        <a href="https://science.nasa.gov/solar-system/solar-system-facts/" target="_blank" rel="noopener">NASA · Our place in the Milky Way</a>
+      </p>
       <p class="solar-only credits">Choose an expedition in the scene menu or visit Mars, Saturn
         or Neptune to start a close-up flight.</p>
-      <p>
+      <p class="solid-only">
         Try <b>Steps</b> to see where rays take more work. Pick <b>Inspect ray</b> to freeze the scene
         and step through a pixel. The probe measures solid surfaces. Light effects and sky are added
         afterwards.
@@ -294,6 +321,7 @@
     <script src="mars.js"></script>
     <script src="ice.js"></script>
     <script src="expeditions.js"></script>
+    <script src="galaxy.js"></script>
     <script src="demo.js"></script>
     <script>
       const help = document.querySelector('#help');

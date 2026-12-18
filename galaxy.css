@@ -1,0 +1,112 @@
+body:not([data-world='galaxy']) .galaxy-only,
+body[data-world='galaxy'] .solid-only,
+body[data-world='galaxy'] #tour,
+body[data-world='galaxy']:not(.lab):not(.inspecting) main,
+body[data-world='galaxy']:is(.clean,.lab,.inspecting) :is(#homePin,#galaxyPanel),
+.flying #galaxyLaunch {
+  display: none;
+}
+body[data-world='galaxy'] {
+  --pink: #ff776e;
+  --accent: #ffcfab;
+  --glass: #080c19cc;
+}
+body[data-world='galaxy']:not(.expedition) #lab { display: flex; }
+#galaxyLaunch {
+  height: 50px;
+  padding: 0 18px;
+  pointer-events: auto;
+  border: 1px solid #ffffff45;
+  border-radius: 40px;
+  background: #0b101c96;
+  backdrop-filter: blur(18px);
+  color: var(--accent);
+  font-size: 15px;
+}
+#galaxyLaunch:hover { border-color: var(--accent); background: #232938a8; }
+#galaxyPanel {
+  position: fixed;
+  left: 5%;
+  bottom: max(34px,env(safe-area-inset-bottom));
+  max-width: 390px;
+  pointer-events: none;
+  text-shadow: 0 2px 16px #01030b;
+}
+#galaxyPanel h1 {
+  font-size: clamp(42px,5vw,72px);
+  letter-spacing: -.055em;
+  font-weight: 560;
+  line-height: 1.05;
+  margin: 12px 0;
+}
+#galaxyPanel p { color: #d8dce8; font-size: 15px; line-height: 1.5; margin: 0; max-width: 25em; }
+.galaxyActions { display: flex; align-items: center; gap: 14px; margin: 20px 0 12px; }
+.galaxyActions > span { color: #b4bdcf; font-size: 11px; line-height: 1.6; max-width: 125px; }
+#galaxyBack { border: 1px solid #ffffff40; background: #0b101cba; border-radius: 28px; pointer-events: auto; backdrop-filter: blur(15px); }
+.galaxyCredit { color: #a3adbf; font-size: 11px; letter-spacing: .1px; }
+#homePin {
+  position: fixed;
+  width: 48px;
+  height: 66px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  transform: translate(-50%,-100%);
+  z-index: 2;
+  overflow: visible;
+  isolation: isolate;
+}
+#homePin:hover, #homePin:active { background: transparent; transform: translate(-50%,-100%); }
+#homePin:focus-visible { outline: 2px solid white; outline-offset: 5px; }
+.pinBody {
+  position: absolute;
+  left: 8px;
+  bottom: 6px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  background: linear-gradient(145deg,#ff7666,#e62d40 70%);
+  border: 1px solid #ffb0a5;
+  box-shadow: 0 4px 14px #070612b0, 0 0 23px #ff423d6b;
+  transition: translate .18s;
+}
+.pinBody::after { content: ''; position: absolute; inset: 9px; border-radius: 50%; background: #fff9ee; box-shadow: 0 1px 3px #7b0e273b; }
+#homePin:hover .pinBody { translate: 0 -3px; }
+.pinLabel {
+  position: absolute;
+  bottom: 53px;
+  left: calc(50% + var(--offset, 0px));
+  translate: -50% 0;
+  padding: 9px 16px;
+  border: 1px solid #ffffff56;
+  border-radius: 13px;
+  background: #faf6f1;
+  color: #291b25;
+  box-shadow: 0 6px 25px #01030b80;
+  font-size: 14px;
+  font-weight: 680;
+  line-height: 1.4;
+}
+#homePin.below .pinLabel { top: 79px; bottom: auto; }
+.pinLabel small { display: block; color: #8a5a61; font-size: 10px; font-weight: 530; letter-spacing: .4px; }
+.pinGround { position: absolute; left: 50%; bottom: -5px; width: 26px; height: 10px; translate: -50% 0; border-radius: 50%; border: 1px solid #ff827a; box-shadow: 0 0 14px #ff5b4d8c; z-index: -1; }
+@media(max-width:719px) {
+  #galaxyPanel { left: 6%; right: 6%; bottom: max(22px,env(safe-area-inset-bottom)); max-width: 370px; }
+  #galaxyPanel h1 { font-size: 42px; margin: 8px 0; }
+  #galaxyPanel .overline { justify-content: start; font-size: 10px; }
+  #galaxyPanel p { font-size: 13px; max-width: 25em; }
+  .galaxyActions { margin: 14px 0 8px; }
+  .galaxyCredit { font-size: 10px; }
+  #galaxyLaunch { font-size: 13px; height: 39px; padding: 0 12px; }
+  body[data-world='galaxy'] nav { gap: 4px; }
+  body[data-world='galaxy'] :is(nav button,#controls) { width: 34px; height: 34px; }
+}
+@media(max-height:600px) and (orientation:landscape) {
+  #galaxyPanel { bottom: 16px; max-width: 275px; }
+  #galaxyPanel h1 { font-size: 32px; margin: 5px 0; }
+  #galaxyPanel p { font-size: 12px; }
+  .galaxyActions { margin: 10px 0 6px; }
+  .galaxyActions > span { display: none; }
+}
+@media(prefers-reduced-motion:reduce) { .pinBody { transition: none; } }

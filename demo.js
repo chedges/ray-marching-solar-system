@@ -66,6 +66,12 @@
       }`;
     const scenes = {
       ...expeditions,
+      galaxy: {
+        source: galaxySource,
+        materials: ['Galactic disk'],
+        target: 0,
+        initial: { yaw: 0, pitch: .88, radius: 11.6 },
+      },
       solar: {
         source: solarSource,
         materials: [...solarStops.map((stop) => stop.name), 'Moon', 'Saturn rings', 'Uranus rings',
@@ -138,6 +144,7 @@
       flight: null,
     };
     const reducedMotion = paused;
+    let pullingBack = false;
     const expedition = {travel: 0, speed: 1, origin: null};
     function setSpeed(value) {
       expedition.speed = Math.max(0, Math.min(3, value));
@@ -169,6 +176,7 @@
       document.body.classList.toggle('flying', Boolean(journey.flight));
       showStop(journey.index, journey.playing, journey.completed);
       showLaunch(journey.index);
+      $('galaxyLaunch').hidden = journey.index !== 0;
     }
     function stopJourney() {
       if (!journey.playing && !journey.flight && !journey.completed) return;
@@ -279,7 +287,9 @@
     }
     function cameraValues() {
       const path = expeditions[world]?.path(expedition.travel);
-      const y = camera.yaw + (path?.yaw || 0), r = camera.radius;
+      const y = camera.yaw + (path?.yaw || 0) + (world === 'galaxy' ? time * .018 : 0);
+      const approach = pullingBack ? .5 + .5 * Math.cos(Math.PI * Math.min(time / 3.6, 1)) : 0;
+      const r = camera.radius * (1 - .92 * approach);
       const p = Math.max(-1.56, Math.min(1.56, camera.pitch + (path?.pitch || 0)));
       const cp = Math.cos(p),
         sp = Math.sin(p),
@@ -287,15 +297,16 @@
         cy = Math.cos(y);
       return {
         eye: path?.eye ?? [
-          r * cp * sy + (world === 'solar' ? journey.focusX : 0),
+          r * cp * sy + (world === 'solar' ? journey.focusX : galaxyHome[0] * approach),
           (world === 'solar' ? 0 : scenes[world].target) + r * sp,
-          r * cp * cy,
+          r * cp * cy + galaxyHome[2] * approach,
         ],
         basis: [cy, 0, -sy, -sy * sp, cp, -cy * sp, -sy * cp, -sp, -cy * cp],
       };
     }
     function focalLength() {
       const aspect = canvas.width / canvas.height;
+      if (world === 'galaxy') return Math.min(1.26, aspect * 1.01);
       if (expeditions[world]) return Math.min(.86, aspect * 1.06);
       if (world !== 'solar') return Math.min(1.23, aspect * 0.93);
       const earth = 1 - Math.abs(journey.focusX - solarStops[3].x) / (solarStops[3].x - solarStops[2].x);
@@ -321,7 +332,8 @@
       gl.uniformMatrix3fv(u.basis, false, c.basis);
       gl.uniform1f(u.focal, focalLength());
       gl.uniform2fv(u.framing, framingOffset());
-      if (expeditions[world]) bindExpedition(gl, p.handle, world);
+      if (expeditions[world] || world === 'galaxy') bindSceneTextures(gl, p.handle, world);
+      if (world === 'galaxy' && p === main) placeHomePin(c, focalLength());
       if (world === 'solar') {
         const spheres = solarMoonFrame(time);
         gl.uniform4fv(u['moonSpheres[0]'], spheres);
@@ -399,7 +411,7 @@
       if (!open) setMode(0);
     });
     function setMode(value) {
-      if ((world === 'solar' || expeditions[world]) && value !== 0) showLab(true);
+      if ((world === 'solar' || world === 'galaxy' || expeditions[world]) && value !== 0) showLab(true);
       mode = value;
       document.body.dataset.mode = String(mode);
       document
@@ -461,7 +473,7 @@
       const { status, material } = samples[samples.length - 1];
       const surface = scenes[world].materials[material];
       $('result').textContent = `${
-        status === 1 ? surface + ' hit' : status === 2 ? 'Range limit' : 'Step budget'
+        status === 1 ? surface + (world === 'galaxy' ? ' sampled' : ' hit') : status === 2 ? 'Range limit' : 'Step budget'
       } · ${samples.length} steps`;
       $('step').max = samples.length;
       $('step').value = 1;
@@ -485,7 +497,7 @@
           document.body.classList.remove('clean');
           const framing = framingOffset();
           sample(0.5 + framing[0], 0.5 - framing[1]);
-        } else if (world === 'singularity' || expeditions[world]) sample(0.5, 0.5);
+        } else if (world === 'singularity' || world === 'galaxy' || expeditions[world]) sample(0.5, 0.5);
         else sample(0.5 - (scale * canvas.height) / canvas.width, 0.5 - 0.62 * scale);
       }
     }
@@ -494,7 +506,10 @@
       stopTour();
       if (world === 'solar') stopJourney();
       camera.yaw += yaw;
-      if (expeditions[world]) {
+      if (world === 'galaxy') {
+        camera.pitch = Math.max(.1, Math.min(1.55, camera.pitch + pitch));
+        camera.radius = Math.max(8.6, Math.min(20, camera.radius * zoom));
+      } else if (expeditions[world]) {
         camera.pitch = Math.max(-1.36, Math.min(1.36, camera.pitch + pitch));
         if (zoom !== 1) setSpeed(expedition.speed - Math.log(zoom)*2);
       } else if (world === 'solar') {
@@ -516,7 +531,7 @@
       $('tour').setAttribute('aria-pressed', 'false');
     }
     function toggleTour() {
-      if (expeditions[world]) return toggleMotion();
+      if (expeditions[world] || world === 'galaxy') return toggleMotion();
       if (world === 'solar') return toggleJourney();
       if (tour) {
         stopTour();
@@ -561,11 +576,14 @@
     $('world').value = world;
     document.body.dataset.world = world;
     $('world').addEventListener('change', () => changeWorld($('world').value));
+    $('galaxyLaunch').addEventListener('click', () => changeWorld('galaxy'));
+    $('galaxyBack').addEventListener('click', () => changeWorld('solar', journey.index));
+    $('homePin').addEventListener('click', () => changeWorld('solar', 3));
     $('returnOrbit').addEventListener('click', () => changeWorld('solar'));
     $('launch').addEventListener('click', () => {
       changeWorld(Object.keys(expeditions).find(k => expeditions[k].parent === journey.index));
     });
-    function changeWorld(next) {
+    function changeWorld(next, destination) {
       if (!Object.hasOwn(scenes, next)) return;
       try {
         clearMoonFocus();
@@ -585,12 +603,13 @@
         showLab(false);
         setMode(0);
         time = 0;
+        pullingBack = world === 'galaxy' && !paused && !reducedMotion;
         if (trip) {
           expedition.origin = origin;
           resetFlight();
           showExpedition(world);
         } else if (world === 'solar') {
-          visitStop(prior?.parent ?? 0, true);
+          visitStop(destination ?? prior?.parent ?? 0, true);
           if (prior && expedition.origin) {
             Object.assign(camera, expedition.origin.camera);
             time = expedition.origin.time;
@@ -608,6 +627,10 @@
       stopTour();
       keys.clear();
       pointers.clear();
+      if (world === 'galaxy') {
+        pullingBack = false;
+        time = 0;
+      }
       if (expeditions[world]) resetFlight();
       else if (world === 'solar') {
         stopJourney();
@@ -716,6 +739,7 @@
         if (inspection) leaveInspector();
         else if (moonFocus) clearMoonFocus();
         else if (document.body.classList.contains('lab')) { showLab(false); setMode(0); }
+        else if (world === 'galaxy') $('galaxyBack').click();
         else if (expeditions[world] && !document.body.classList.contains('clean')) changeWorld('solar');
       },
       1: () => setMode(0),
@@ -787,6 +811,7 @@
     motionUI();
     setMode(0);
     resize();
+    if (location.hash === '#milky-way') changeWorld('galaxy');
     requestAnimationFrame(frame);
   } catch (error) {
     fail(error);

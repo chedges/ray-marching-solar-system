@@ -92,23 +92,23 @@ function windTexture(gl) {
   return texture;
 }
 
-const flightPrograms = new WeakMap();
-function bindExpedition(gl,handle,key) {
-  if (!flightPrograms.has(handle)) {
-    if(key==='mars') {
-      if(!atlas.elevation) {
-        gl.activeTexture(gl.TEXTURE3);
-        atlas.elevation=marsTerrain.upload(gl);
-        gl.activeTexture(gl.TEXTURE4);
-        atlas.turbulence=windTexture(gl);
-        gl.activeTexture(gl.TEXTURE0);
-      }
+const sceneTextures = new WeakMap();
+function bindSceneTextures(gl,handle,key) {
+  if (!sceneTextures.has(handle)) {
+    if (key === 'mars') {
+      gl.activeTexture(gl.TEXTURE3);
+      atlas.elevation ??= marsTerrain.upload(gl);
       gl.uniform1i(gl.getUniformLocation(handle,'elevation'),3);
+    }
+    if (key === 'mars' || key === 'galaxy') {
+      gl.activeTexture(gl.TEXTURE4);
+      atlas.turbulence ??= windTexture(gl);
+      gl.activeTexture(gl.TEXTURE0);
       gl.uniform1i(gl.getUniformLocation(handle,'turbulence'),4);
     } else {
       gl.uniform1i(gl.getUniformLocation(handle,'maps'),1);
     }
-    flightPrograms.set(handle,gl.getUniformLocation(handle,'storm'));
+    sceneTextures.set(handle,gl.getUniformLocation(handle,'storm'));
   }
-  if(key==='mars') gl.uniform1i(flightPrograms.get(handle),document.getElementById('storm').ariaPressed==='true');
+  if(key==='mars') gl.uniform1i(sceneTextures.get(handle),document.getElementById('storm').ariaPressed==='true');
 }
