@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#100827" />
+    <title>Raymarch • A Solar System Tour</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="tour.css" />
+    <link rel="stylesheet" href="expeditions.css" />
+  </head>
+  <body>
+    <canvas
+      id="scene"
+      aria-label="Ray marched worlds. Drag to orbit, scroll to zoom, or use the arrow keys and W and S."
+    ></canvas>
+    <div id="moonLabels" class="solar-only"></div>
+    <div id="moonLens" class="solar-only" hidden><span></span></div>
+    <header>
+      <div class="brand">
+        <svg
+          viewBox="0 0 40 40"
+          width="40"
+          height="40"
+          fill="none"
+          stroke-linejoin="round"
+          stroke-width="2.7"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id="logo" x2="0" y2="1">
+              <stop stop-color="#ffce85" />
+              <stop offset=".45" stop-color="#ff7d9d" />
+              <stop offset="1" stop-color="#b38cff" />
+            </linearGradient>
+          </defs>
+          <path stroke="url(#logo)" d="M2 14 20 4l18 10-18 10z M2 20l18 10 18-10 M2 26l18 10 18-10" />
+        </svg>
+        Raymarch
+      </div>
+      <label class="world">
+        <select id="world" aria-label="Scene">
+          <option value="solar">Solar System</option>
+          <optgroup label="Expeditions" id="destinations"></optgroup>
+          <option value="singularity">Singularity</option>
+          <option value="neon">Neon Dusk</option>
+        </select>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+      </label>
+      <nav aria-label="Scene controls">
+        <button
+          class="square"
+          id="lab"
+          title="Ray marching tools"
+          aria-label="Ray marching tools"
+          aria-pressed="false"
+        >
+          <svg viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5zM2 12l10 5 10-5M2 17l10 5 10-5" /></svg>
+        </button>
+        <button id="tour" title="Cinematic camera (C)" aria-label="Cinematic camera">
+          <svg viewBox="0 0 24 24">
+            <rect x="2" y="5" width="14" height="14" rx="3" />
+            <path d="m16 10 6-4v12l-6-4" />
+          </svg>
+          <span>Cinematic</span>
+        </button>
+        <button id="motion" class="square">
+          <svg viewBox="0 0 24 24" class="pause" fill="currentColor" stroke="none">
+            <rect x="5.5" y="4" width="4.5" height="16" rx="1.2" />
+            <rect x="14" y="4" width="4.5" height="16" rx="1.2" />
+          </svg>
+          <svg viewBox="0 0 24 24" class="play" fill="currentColor" stroke="none">
+            <path d="M6 4a1 1 0 0 1 1.6-.8l13 8a1 1 0 0 1 0 1.6l-13 8A1 1 0 0 1 6 20z" />
+          </svg>
+        </button>
+        <button class="square" id="reset" title="Reset view (R)" aria-label="Reset view">
+          <svg viewBox="0 0 24 24"><path d="M4 10a8.25 8.25 0 1 1 1.9 7.9 M4 4v6h6" /></svg>
+        </button>
+        <button class="square" id="fullscreen" title="Enter fullscreen" aria-label="Enter fullscreen">
+          <svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5" /></svg>
+        </button>
+        <button id="controls" aria-label="Controls" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24">
+            <rect x="1.5" y="5" width="21" height="14" rx="3" />
+            <path d="M5.5 9h.2m4 0h.2m4 0h.2m4 0h.2m-12.8 3h.2m4 0h.2m4 0h.2m4 0h.2M8.5 15.4h7" />
+          </svg>
+          <span>Controls</span>
+        </button>
+      </nav>
+    </header>
+    <section id="stop" class="solar-only" aria-label="Destination">
+      <div class="overline">
+        <span id="stepNumber"></span><span class="count"> / 09</span><i></i><span id="kind"></span>
+      </div>
+      <h1 id="name" aria-live="polite"></h1>
+      <p id="description"></p>
+      <div class="facts">
+        <div><small>Diameter</small><strong id="diameter"></strong></div>
+        <div><small id="detailName"></small><strong id="detail"></strong></div>
+      </div>
+      <div id="stopActions">
+        <button id="journey" aria-pressed="false">
+          <svg viewBox="0 0 20 20">
+            <path class="start" d="M5 2.7Q4 2 4 3.3v13.4q0 1.3 1 .6l12-6.6q1-.7 0-1.4z" />
+            <path class="stop" d="M4 4h12v12H4z" />
+          </svg>
+          <span id="journeyLabel">Start tour</span>
+        </button>
+        <button id="launch" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12 21 3l-9 18-2-9-7 0zm7 0L21 3"/></svg>
+          <span></span>
+        </button>
+      </div>
+    </section>
+    <section id="itinerary" class="solar-only" aria-label="Explore the solar system">
+      <button id="back" title="Previous destination ([)" aria-label="Previous destination">
+        <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg>
+      </button>
+      <div id="route"></div>
+      <button id="forward" title="Next destination (])" aria-label="Next destination">
+        <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg>
+      </button>
+    </section>
+    <section id="flight" aria-label="Expedition controls">
+      <div>
+        <div class="overline" id="flightRegion"></div>
+        <h1 id="flightName" aria-live="polite"></h1>
+        <p id="flightDetail"></p>
+        <div id="marsChapters" role="group" aria-label="Mars flight landmarks"></div>
+      </div>
+      <div id="flightActions">
+        <label for="speed">
+          Speed <input id="speed" type="range" min="0" max="3" step="0.1" value="1" />
+          <output for="speed" id="speedValue">1.0×</output>
+        </label>
+        <button id="storm" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h10a3 3 0 1 0-3-3M2 12h17a3 3 0 1 0-3-3M5 16h9a3 3 0 1 1-3 3"/></svg>
+          Dust storm
+        </button>
+        <button id="returnOrbit">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+          <span></span>
+        </button>
+      </div>
+    </section>
+    <main>
+      <div class="legend heat"><span>3 steps</span><i></i><span>56+ steps</span></div>
+      <div class="legend normal">Surface direction <b>X</b><b>Y</b><b>Z</b></div>
+      <div class="bar glass" role="group" aria-label="Render modes and ray inspection">
+        <button data-mode="0" title="Shaded (1)">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M5.6 18.4 18.4 5.6A9.05 9.05 0 0 1 5.6 18.4" fill="currentColor" stroke="none" />
+          </svg>
+          Shaded
+        </button>
+        <button data-mode="1" title="Show the number of steps per ray (2)">
+          <svg viewBox="0 0 24 24"><path d="M2 19h6v-5h5V9h5V4h4" /></svg>
+          Steps
+        </button>
+        <button data-mode="2" title="Surface normals (3)">
+          <svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10" /></svg>
+          Normals
+        </button>
+        <span class="divider"></span>
+        <button id="inspect" title="Inspect a ray (I)" aria-pressed="false">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="7.6" />
+            <circle cx="12" cy="12" r="1" />
+            <path d="M12 1v5m0 12v5M1 12h5m12 0h5" />
+          </svg>
+          Inspect ray
+        </button>
+      </div>
+      <div class="hint">
+        <svg viewBox="0 0 24 24">
+          <rect x="5" y="2" width="14" height="20" rx="7" />
+          <path d="M12 6v4" />
+        </svg>
+        Drag to orbit <span></span> Scroll to zoom <span></span> <b class="navigate">WASD to navigate</b
+        ><b class="pulse">Click to pulse</b>
+      </div>
+      <div class="touch">
+        Drag to orbit <span></span> Pinch to zoom <b class="pulse">· &nbsp; Tap to pulse</b>
+      </div>
+      <div class="pick">Select any point to trace its ray</div>
+    </main>
+    <div id="marker" hidden></div>
+    <aside id="inspector" hidden class="glass">
+      <div class="heading">
+        <h2>Ray inspector</h2>
+        <button id="flip" title="Move panel" aria-label="Move panel">
+          <svg viewBox="0 0 24 24"><path d="M3 12h18m-5-5 5 5-5 5M8 7l-5 5 5 5" /></svg></button
+        ><button id="closeInspect" aria-label="Close inspector">×</button>
+      </div>
+      <strong id="result"></strong>
+      <svg id="plot" viewBox="0 0 300 66" aria-label="Samples along the ray"></svg>
+      <label for="step" id="sample"></label>
+      <input type="range" id="step" min="1" step="1" />
+      <div class="metrics">
+        <div>Travelled<output id="travel"></output></div>
+        <div>Nearest surface<output id="distance"></output></div>
+      </div>
+      <p>Each arc is one step. Its width shows how far the ray can travel before the next sample.</p>
+    </aside>
+    <dialog id="help" class="glass">
+      <form method="dialog" class="heading">
+        <h2>Controls</h2>
+        <button aria-label="Close controls">×</button>
+      </form>
+      <dl>
+        <dt><span class="orbitMode">Orbit</span><span class="flightMode">Look around</span></dt>
+        <dd>Drag or <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd></dd>
+        <dt><span class="orbitMode">Zoom</span><span class="flightMode">Flight speed</span></dt>
+        <dd>Scroll, pinch or <kbd>W</kbd> <kbd>S</kbd></dd>
+        <dt>Rotate</dt>
+        <dd><kbd>A</kbd> <kbd>D</kbd></dd>
+        <dt>Reset view</dt>
+        <dd><kbd>R</kbd></dd>
+        <dt class="pulse">Trigger a pulse</dt>
+        <dd class="pulse">Click or <kbd>P</kbd></dd>
+        <dt class="solar-only">Previous or next world</dt>
+        <dd class="solar-only"><kbd>[</kbd> <kbd>]</kbd></dd>
+        <dt class="solar-only">Moon labels</dt>
+        <dd class="solar-only"><kbd>M</kbd></dd>
+        <dt class="solar-only">Magnify a moon</dt>
+        <dd class="solar-only">Hover over the moon or its name. Tap to pin or release.</dd>
+        <dt><span class="orbitMode">Camera tour</span><span class="flightMode">Pause flight</span></dt>
+        <dd><kbd>C</kbd></dd>
+        <dt>Hide or show controls</dt>
+        <dd><kbd>H</kbd></dd>
+        <dt>Play or pause</dt>
+        <dd><kbd>Space</kbd></dd>
+        <dt>Shaded, steps, normals</dt>
+        <dd><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></dd>
+        <dt>Inspect a ray</dt>
+        <dd><kbd>I</kbd></dd>
+        <dt>Close panel<span class="flightMode"> or return</span></dt>
+        <dd><kbd>Esc</kbd></dd>
+      </dl>
+      <h3>How ray marching works</h3>
+      <p>
+        Each pixel sends a ray into the scene. At each step the shader estimates how far to advance.
+        When the distance falls below a small threshold, the renderer
+        treats it as a hit.
+      </p>
+      <p class="flightMode credits" id="flightCredit"></p>
+      <p class="solar-only credits">Choose an expedition in the scene menu or visit Mars, Saturn
+        or Neptune to start a close-up flight.</p>
+      <p>
+        Try <b>Steps</b> to see where rays take more work. Pick <b>Inspect ray</b> to freeze the scene
+        and step through a pixel. The probe measures solid surfaces. Light effects and sky are added
+        afterwards.
+      </p>
+      <p class="solar-only credits">
+        <a id="nasa" target="_blank" rel="noopener"></a><br />The tour compresses distances and
+        exaggerates planet sizes, spin and lighting. Each moon is scaled to its planet using
+        <a href="https://ssd.jpl.nasa.gov/sats/phys_par/" target="_blank" rel="noopener">JPL moon radii</a>
+        and <a href="https://ssd.jpl.nasa.gov/planets/phys_par.html" target="_blank" rel="noopener">planet radii</a>.
+        Orbits are accelerated and moon surfaces are stylized. Moon diameters use mean radii.
+        Planet diameters are equatorial. Figures are rounded.
+        <a
+          href="https://science.nasa.gov/solar-system/planets/planet-sizes-and-locations-in-our-solar-system/"
+          target="_blank"
+          rel="noopener"
+          >NASA planet data</a
+        >
+        · <a href="https://science.nasa.gov/sun/facts/" target="_blank" rel="noopener">Sun facts</a> ·
+        <a href="https://ssd.jpl.nasa.gov/sats/elem/" target="_blank" rel="noopener">Moon orbits</a>
+      </p>
+      <p class="credits" id="mapCredit">
+        Planet and moon textures by
+        <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener"
+          >Solar System Scope</a
+        >
+        (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener"
+          >CC BY 4.0</a
+        >). Solar System Scope based the texture pack on NASA imagery and elevation data.
+      </p>
+    </dialog>
+    <div id="notice" role="status" hidden>
+      Fullscreen unavailable. Double-click or press H to restore controls.
+    </div>
+    <pre id="error" hidden></pre>
+    <script src="march.js"></script>
+    <script src="scene.js"></script>
+    <script src="singularity.js"></script>
+    <script src="maps.js"></script>
+    <script src="atlas.js"></script>
+    <script src="solar.js"></script>
+    <script src="mola.js"></script>
+    <script src="tharsis.js"></script>
+    <script src="mars.js"></script>
+    <script src="ice.js"></script>
+    <script src="expeditions.js"></script>
+    <script src="demo.js"></script>
+    <script>
+      const help = document.querySelector('#help');
+      document.querySelector('#controls').onclick = () => help.showModal();
+      help.onclick = (e) => {
+        if (e.target === help) {
+          const r = help.getBoundingClientRect();
+          if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
+            help.close();
+        }
+      };
+      const showControls = () => document.body.classList.remove('clean');
+      window.addEventListener('keydown', (event) => {
+        if (help.open || event.metaKey || event.ctrlKey || event.altKey || event.repeat) return;
+        if (event.key.toLowerCase() === 'h' && !document.body.classList.contains('inspecting')) {
+          document.body.classList.toggle('clean');
+        } else if (['Escape', 'Tab', 'i', 'I'].includes(event.key)) showControls();
+      });
+      document.querySelector('#scene').addEventListener('dblclick', showControls);
+      const expand = document.querySelector('#fullscreen');
+      expand.hidden = !document.fullscreenEnabled;
+      const notice = document.querySelector('#notice');
+      expand.onclick = async () => {
+        try {
+          if (document.fullscreenElement) await document.exitFullscreen();
+          else await document.documentElement.requestFullscreen();
+        } catch {
+          if (document.fullscreenElement) return;
+          if (!document.querySelector('#inspector').hidden)
+            document.querySelector('#closeInspect').click();
+          document.body.classList.add('clean');
+          notice.hidden = false;
+          setTimeout(() => {
+            notice.hidden = true;
+          }, 4200);
+        }
+      };
+      document.onfullscreenchange = () => {
+        expand.title = document.fullscreenElement ? 'Exit fullscreen' : 'Enter fullscreen';
+        expand.setAttribute('aria-label', expand.title);
+      };
+    </script>
+  </body>
+</html>
