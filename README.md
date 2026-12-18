@@ -1,10 +1,12 @@
 # Raymarch · A Solar System Tour
 
+**[Launch the interactive tour](https://chedges.github.io/ray-marching-solar-system/)** in a browser with WebGL 2 enabled. No download or installation is required.
+
 Explore the Sun, eight planets, and 17 moons in a JavaScript and WebGL 2 ray marching demo. Pick a pixel to see how the renderer finds the surface behind it.
 
-![Ganymede magnified beside Jupiter](moon-scale.jpg)
+[![Launch the tour with a preview of Ganymede magnified beside Jupiter](moon-scale.jpg)](https://chedges.github.io/ray-marching-solar-system/)
 
-## Quick start
+## Run offline
 
 1. [Download the project ZIP](https://github.com/chedges/ray-marching-solar-system/archive/refs/heads/main.zip) and extract it.
 2. Open `index.html` in a current browser with JavaScript and WebGL 2 enabled. Keep the extracted files together.
