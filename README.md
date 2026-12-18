@@ -4,11 +4,66 @@ Explore the Sun, eight planets, and 17 moons in a JavaScript and WebGL 2 ray mar
 
 ![Ganymede magnified beside Jupiter](moon-scale.jpg)
 
-## Run the tour
+## Quick start
 
-Download and extract the repository or clone it. Open `index.html` in a browser with WebGL 2 enabled. The demo runs offline without a build step.
+1. [Download the project ZIP](https://github.com/chedges/ray-marching-solar-system/archive/refs/heads/main.zip) and extract it.
+2. Open `index.html` in a current browser with JavaScript and WebGL 2 enabled. Keep the extracted files together.
+3. Select **Start tour** to leave the Sun, or choose a planet from the bottom of the screen.
 
-Select **Start tour** or choose a planet. Hover over a moon or its name to magnify it. Click or tap to pin the view.
+The tour runs offline without a build step. The ZIP includes all scripts, textures, and elevation data.
+
+## Dependencies
+
+| Task | What you need |
+| --- | --- |
+| Run the tour | A browser with JavaScript and WebGL 2 enabled |
+| Clone the repository | Git, if you prefer cloning to downloading the ZIP |
+| Build the single HTML file or run the optional local server | Python 3 with the standard library (tested with Python 3.12.8) |
+
+The demo uses WebGL 2 directly. It has no Node.js, npm, or third-party Python dependencies.
+
+## Run from source
+
+To get the source with Git, run these commands in a terminal.
+
+```sh
+git clone https://github.com/chedges/ray-marching-solar-system.git
+cd ray-marching-solar-system
+```
+
+Open `index.html` directly. After editing the source files, reload the browser tab to see your changes.
+
+If your browser blocks local files, start a local server from the folder containing `index.html`.
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) in your browser. Press **Ctrl+C** in the terminal to stop the server.
+
+On Windows, you can replace `python3` with `py -3` in both Python commands if you use the Python launcher.
+
+## Build a standalone HTML file
+
+To share the tour as a single file, run the exporter from the project folder.
+
+```sh
+python3 export.py
+```
+
+The exporter creates `dist/Solar-System.html` and prints its location. Open that file in your browser to test it. You can move it anywhere and run it offline without Python or the source folder.
+
+The generated file is excluded from Git.
+
+## Troubleshooting
+
+- **“This demo needs WebGL 2.”** Check that hardware acceleration is enabled in your browser. Restart the browser or try another browser with WebGL 2 support.
+- **The scene is still.** The tour starts paused if your system requests reduced motion. Press **Space** to play.
+- **Changes are missing from the standalone file.** Run `python3 export.py` again and reload `dist/Solar-System.html`.
+
+## Explore the tour
+
+Hover over a moon or its name to magnify it. Click or tap to pin the view.
 
 The scene menu includes three flights.
 
@@ -33,10 +88,6 @@ Press **2** to see how many steps the shader takes per pixel. Press **I** to fre
 | H | Hide or show controls |
 | R | Reset the view |
 | Esc | Close the active panel or return from a flight |
-
-## Export a single file
-
-Run `python3 export.py` to create `dist/Solar-System.html`. The script uses the Python standard library and embeds the scripts, styles, and data in the HTML file.
 
 ## Data and credits
 
