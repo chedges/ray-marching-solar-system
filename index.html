@@ -41,9 +41,10 @@
         Raymarch
       </div>
       <label class="world">
-        <select id="world" aria-label="Scene">
-          <option value="solar">Solar System</option>
+        <span class="world-label" aria-hidden="true">Explore scenes</span>
+        <select id="world" aria-label="Explore scenes">
           <option value="galaxy">Milky Way</option>
+          <option value="solar">Solar System</option>
           <optgroup label="Expeditions" id="destinations"></optgroup>
           <option value="singularity">Singularity</option>
           <option value="neon">Neon Dusk</option>
@@ -160,7 +161,7 @@
       <h1>Milky Way</h1>
       <p>Our Sun lives in the Orion Spur, about 26,000 light-years from the galactic center.</p>
       <div class="galaxyActions">
-        <button id="galaxyBack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Solar System</button>
+        <button id="galaxyBack">Solar System<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
         <span>Drag to orbit · Scroll or pinch to zoom</span>
       </div>
       <small class="galaxyCredit">Artist’s reconstruction · Sun’s position is approximate</small>
@@ -273,7 +274,7 @@
       <p class="galaxy-only credits">The pin marks the Solar System’s approximate location in the Orion Spur. Select it to visit Earth.
         <a href="https://science.nasa.gov/solar-system/solar-system-facts/" target="_blank" rel="noopener">NASA · Our place in the Milky Way</a>
       </p>
-      <p class="solar-only credits">Choose an expedition in the scene menu or visit Mars, Saturn
+      <p class="solar-only credits">Choose an expedition under <b>Explore scenes</b> or visit Mars, Saturn
         or Neptune to start a close-up flight.</p>
       <p class="solid-only">
         Try <b>Steps</b> to see where rays take more work. Pick <b>Inspect ray</b> to freeze the scene

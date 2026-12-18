@@ -2,15 +2,16 @@
 
 **[Launch the interactive tour](https://chedges.github.io/ray-marching-solar-system/)** in a browser with WebGL 2 enabled. No download or installation is required.
 
-Explore the Sun, eight planets, and 17 moons in a JavaScript and WebGL 2 ray marching demo. Pick a pixel to see how the renderer finds the surface behind it.
+Start in the Milky Way, then explore the Sun, eight planets, and 17 moons in a JavaScript and WebGL 2 ray marching demo. Pick a pixel to inspect the ray through the scene.
 
-[![Launch the tour with a preview of Ganymede magnified beside Jupiter](moon-scale.jpg)](https://chedges.github.io/ray-marching-solar-system/)
+[![Launch the tour with the Solar System marked on the Orion Spur](milky-way.jpg)](https://chedges.github.io/ray-marching-solar-system/)
 
 ## Run offline
 
 1. [Download the project ZIP](https://github.com/chedges/ray-marching-solar-system/archive/refs/heads/main.zip) and extract it.
 2. Open `index.html` in a current browser with JavaScript and WebGL 2 enabled. Keep the extracted files together.
-3. Select **Start tour** to leave the Sun, or choose a planet from the bottom of the screen.
+3. Select **Solar System** to visit the Sun, or select the red **You are here** pin to visit Earth.
+4. Select **Start tour** to travel between planets, or choose a planet from the bottom of the screen.
 
 The tour runs offline without a build step. The ZIP includes all scripts, textures, and elevation data.
 
@@ -65,13 +66,13 @@ The generated file is excluded from Git.
 
 ## Explore the tour
 
-Choose **Milky Way** beside the Sun or [open the galaxy view](https://chedges.github.io/ray-marching-solar-system/#milky-way). Drag to orbit the galaxy and scroll or pinch to zoom. Select the red **You are here** pin to visit Earth.
+The tour opens on the [Milky Way](https://chedges.github.io/ray-marching-solar-system/#milky-way). Drag to orbit the galaxy and scroll or pinch to zoom. Select the red **You are here** pin to visit Earth, or [start at the Sun](https://chedges.github.io/ray-marching-solar-system/#solar-system).
 
-[![The Solar System marked on the Orion Spur](milky-way.jpg)](https://chedges.github.io/ray-marching-solar-system/#milky-way)
+[![Ganymede magnified beside Jupiter](moon-scale.jpg)](https://chedges.github.io/ray-marching-solar-system/#solar-system)
 
 Hover over a moon or its name to magnify it. Click or tap to pin the view.
 
-The scene menu includes three flights.
+Use **Explore scenes** beside the Raymarch logo to switch scenes or take one of three flights.
 
 - **Mars Surface** follows Valles Marineris across Tharsis to Olympus Mons. Choose **Caldera** to jump to the summit.
 - **Saturn Rings** takes you between ice fragments in the ring plane.

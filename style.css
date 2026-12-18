@@ -47,6 +47,7 @@ button,
 }
 header {
   position: fixed;
+  z-index: 3;
   top: max(28px, env(safe-area-inset-top));
   left: 3%;
   right: 3%;
@@ -372,12 +373,7 @@ kbd {
     display: none;
   }
 }
-@media (max-width: 620px) {
-  header {
-    top: max(15px, env(safe-area-inset-top));
-    left: 4%;
-    right: 4%;
-  }
+@media (max-width: 760px) {
   .brand {
     font-size: 21px;
     gap: 6px;
@@ -388,15 +384,19 @@ kbd {
   nav {
     gap: 4px;
   }
-  #controls span {
-    display: none;
-  }
   nav button,
   .square {
     height: 36px;
     width: 36px;
     padding: 0;
     border-radius: 11px;
+  }
+}
+@media (max-width: 620px) {
+  header {
+    top: max(15px, env(safe-area-inset-top));
+    left: 4%;
+    right: 4%;
   }
   main {
     gap: 11px;
@@ -543,41 +543,73 @@ body[data-world='singularity'] #logo stop:last-child {
 }
 .world {
   position: relative;
+  flex: none;
+  width: 202px;
+  text-shadow: none;
   pointer-events: auto;
-  margin-left: 20px;
-  border-left: var(--border);
-  padding-left: 10px;
+  margin-left: 22px;
+  border: 1px solid #fff6e6ad;
+  border-radius: 16px;
+  background: #fff0dc;
+  color: #251e25;
+  box-shadow: 0 4px 24px #0005;
+}
+.world:hover {
+  background: #fff9ee;
+  border-color: #fff;
+}
+.world:focus-within {
+  outline: 3px solid #ffbc80;
+  outline-offset: 4px;
+}
+.world-label {
+  position: absolute;
+  left: 16px;
+  top: 7px;
+  pointer-events: none;
+  font-size: 10px;
+  line-height: 12px;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 1.25px;
+  color: #725848;
 }
 .world select {
+  display: block;
+  width: 100%;
+  height: 47px;
   background: transparent;
   appearance: none;
   border: 0;
   font: inherit;
   color: inherit;
   font-size: 16px;
-  font-weight: 520;
-  padding: 6px 28px 6px 10px;
-  border-radius: 9px;
+  font-weight: 650;
+  padding: 18px 42px 4px 16px;
+  border-radius: inherit;
   cursor: pointer;
+  outline: none;
 }
-.world select:hover,
 body[data-world] nav button:hover {
   background: #ffffff24;
 }
-.world option {
+.world option,
+.world optgroup {
   background: #0c1521;
+  color: #fff;
 }
 .world svg {
   pointer-events: none;
   position: absolute;
-  right: 6px;
+  right: 14px;
   top: 50%;
   translate: 0 -50%;
-  width: 17px;
+  width: 19px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 2;
+  stroke-width: 2.5;
 }
+
 nav {
   margin-left: auto;
 }
@@ -588,7 +620,7 @@ body[data-world] #tour[aria-pressed='true'] {
 body.clean :is(header, main) {
   visibility: hidden;
 }
-@media (max-width: 840px) {
+@media (max-width: 900px) {
   #tour span,
   #controls span {
     display: none;
@@ -599,22 +631,30 @@ body.clean :is(header, main) {
     padding: 0;
   }
 }
-@media (max-width: 620px) {
+@media (max-width: 760px) {
   #tour,
   #controls {
     width: 36px;
   }
+}
+@media (min-width: 540px) and (max-width: 760px) {
   .world {
-    position: absolute;
-    top: 44px;
-    left: 0;
-    margin: 0;
-    border: 0;
-    padding: 0;
+    width: 170px;
+    margin-left: 12px;
   }
   .world select {
-    padding-left: 2px;
-    font-size: 14px;
+    padding-right: 34px;
+  }
+  .world svg {
+    right: 10px;
+  }
+}
+@media (max-width: 539px) {
+  .world {
+    position: absolute;
+    top: 51px;
+    left: 0;
+    margin: 0;
   }
 }
 @media (max-width: 360px) {

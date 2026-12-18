@@ -112,12 +112,6 @@ body:is([data-world='solar'],.expedition) #lab[aria-pressed='true'] {
   background: white;
   color: #161820;
 }
-body:is([data-world='solar'],.expedition) header {
-  z-index: 3;
-}
-body:is([data-world='solar'],.expedition) .world select {
-  width: 151px;
-}
 #stop {
   position: fixed;
   left: 6.2%;
@@ -384,18 +378,6 @@ body:is([data-world='solar'],.expedition) .world select {
   }
 }
 @media (max-width: 719px) and (orientation: portrait) {
-  body:is([data-world='solar'],.expedition) .world {
-    position: absolute;
-    top: 42px;
-    left: 0;
-    margin: 0;
-    padding: 0;
-    border: 0;
-  }
-  body:is([data-world='solar'],.expedition) .world select {
-    width: 128px;
-    font-size: 14px;
-  }
   #stop {
     text-align: center;
     width: 94%;
@@ -473,7 +455,7 @@ body:is([data-world='solar'],.expedition) .world select {
 }
 @media (max-height: 600px) and (orientation: landscape) {
   #stop {
-    top: 46%;
+    top: 43%;
     width: 36%;
   }
   .overline {
@@ -490,11 +472,6 @@ body:is([data-world='solar'],.expedition) .world select {
   .facts {
     display: none;
   }
-  #journey {
-    height: 34px;
-    margin-top: 12px;
-    font-size: 13px;
-  }
   #itinerary {
     bottom: 0;
   }
@@ -502,11 +479,6 @@ body:is([data-world='solar'],.expedition) .world select {
     height: 89px;
     font-size: 11px;
     padding-bottom: 7px;
-  }
-  body:is([data-world='solar'],.expedition) .world {
-    position: relative;
-    top: auto;
-    margin-left: 10px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -540,9 +512,15 @@ body:is([data-world='solar'],.expedition) #stop {
 body:is([data-world='solar'],.expedition) #itinerary {
   z-index: 2;
 }
-@media (max-height: 600px) and (orientation: landscape) {
-  body:is([data-world='solar'],.expedition) #stop {
-    top: 43%;
+@media (max-height: 360px) and (orientation: landscape) {
+  #stop {
+    top: 45%;
+  }
+  #stop .overline {
+    display: none;
+  }
+  #description {
+    font-size: 12px;
   }
 }
 @media (max-width: 360px) {

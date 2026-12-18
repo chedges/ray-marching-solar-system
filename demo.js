@@ -91,7 +91,7 @@
         initial: { yaw: 0, pitch: Math.atan2(0.54, 9), radius: Math.hypot(9, 0.54) },
       },
     };
-    let world = 'solar',
+    let world = location.hash === '#solar-system' ? 'solar' : 'galaxy',
       main,
       inspector,
       tour = null;
@@ -144,7 +144,7 @@
       flight: null,
     };
     const reducedMotion = paused;
-    let pullingBack = false;
+    let pullingBack = world === 'galaxy' && !reducedMotion;
     const expedition = {travel: 0, speed: 1, origin: null};
     function setSpeed(value) {
       expedition.speed = Math.max(0, Math.min(3, value));
@@ -811,7 +811,6 @@
     motionUI();
     setMode(0);
     resize();
-    if (location.hash === '#milky-way') changeWorld('galaxy');
     requestAnimationFrame(frame);
   } catch (error) {
     fail(error);

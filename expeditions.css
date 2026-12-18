@@ -84,7 +84,6 @@ body.expedition #scene { cursor: move; }
 body.expedition header {
   text-shadow: 0 2px 7px #0009;
 }
-body.expedition .world select { text-shadow: inherit; }
 #marsChapters {
   display: flex;
   flex-wrap: wrap;
@@ -135,5 +134,6 @@ body:not([data-world='mars']) #marsChapters { display: none; }
   #flightDetail {display:none;}
   #flightName {font-size:28px;margin:4px 0;}
   #flightActions :is(label,button) {height:34px; padding:0 12px; font-size:12px;}
-  #stopActions #launch {margin-top:12px;}
+  #stopActions {gap:6px; width:max-content; margin-top:10px;}
+  #stopActions :is(#journey,#launch,#galaxyLaunch) {font-size:12px; padding:0 10px; gap:6px; height:34px;}
 }
